@@ -30,6 +30,7 @@ import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Notifications
@@ -84,7 +85,8 @@ enum class SettingsPage(@StringRes val titleRes: Int, val icon: ImageVector) {
     Account(R.string.settings_account, SfIcons.Person),
 }
 
-private const val SourceUrl = "https://github.com/danielkanan/Yuno"
+private const val CrashReportEmail = "info@webguruji.online"
+private const val DeveloperContactEmail = "contact@webguruji.online"
 
 
 @Composable
@@ -513,19 +515,34 @@ private fun AboutBody(player: PlayerState, search: SettingsSearch) {
             SettingsRow(icon = Icons.Rounded.BugReport, title = crashTitle, subtitle = crashLine, onClick = {
                 scope.launch {
                     val text = withContext(Dispatchers.IO) { CrashLog.report(context) }
-                    val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                        .putExtra(Intent.EXTRA_SUBJECT, "Yuno crash report")
+                    val emailIntent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$CrashReportEmail"))
+                        .putExtra(Intent.EXTRA_EMAIL, arrayOf(CrashReportEmail))
+                        .putExtra(Intent.EXTRA_SUBJECT, "Prime YT Crash Report")
                         .putExtra(Intent.EXTRA_TEXT, text)
-                    context.openOrSay(Intent.createChooser(send, shareTitle)) { player.actionMessage = it }
+                    if (emailIntent.resolveActivity(context.packageManager) != null) {
+                        context.openOrSay(emailIntent) { player.actionMessage = it }
+                    } else {
+                        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+                            .putExtra(Intent.EXTRA_EMAIL, arrayOf(CrashReportEmail))
+                            .putExtra(Intent.EXTRA_SUBJECT, "Prime YT Crash Report")
+                            .putExtra(Intent.EXTRA_TEXT, text)
+                        context.openOrSay(Intent.createChooser(send, shareTitle)) { player.actionMessage = it }
+                    }
                     CrashLog.markShared()
                 }
             })
         }
-        val sourceTitle = stringResource(R.string.settings_source)
-        val sourceLine = stringResource(R.string.settings_source_line)
-        row(sourceTitle, sourceLine, "github") {
-            SettingsRow(icon = Icons.Rounded.Code, title = sourceTitle, subtitle = sourceLine, onClick = {
-                context.openOrSay(Intent(Intent.ACTION_VIEW, Uri.parse(SourceUrl))) { player.actionMessage = it }
+    }
+    SearchableSettingsGroup(search, header = "About Developer") {
+        row("HarshGuruJi (Harsh Patel)", "Developer", "developer", "harsh") {
+            SettingsRow(icon = Icons.Rounded.Person, title = "HarshGuruJi (Harsh Patel)", subtitle = "Developer")
+        }
+        row("Contact", DeveloperContactEmail, "contact", "email") {
+            SettingsRow(icon = Icons.Rounded.Email, title = "Contact", subtitle = DeveloperContactEmail, onClick = {
+                val mail = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$DeveloperContactEmail"))
+                    .putExtra(Intent.EXTRA_EMAIL, arrayOf(DeveloperContactEmail))
+                    .putExtra(Intent.EXTRA_SUBJECT, "Prime YT Inquiry")
+                context.openOrSay(mail) { player.actionMessage = it }
             })
         }
     }

@@ -87,8 +87,8 @@ import java.util.Locale
 object AppUpdate {
     private const val TAG = "Yuno"
     /** Newest first; enough to cover the notes of every release a phone may have skipped. */
-    private const val RELEASES_URL = "https://api.github.com/repos/danielkanan/Yuno/releases?per_page=30"
-    private const val APK_ASSET = "Yuno.apk"
+    private const val RELEASES_URL = "https://api.github.com/repos/${BuildConfig.GITHUB_RELEASES_REPO}/releases?per_page=30"
+    private const val APK_ASSET = "Prime YT.apk"
     private const val CHECK_EVERY_MS = 24 * 60 * 60 * 1000L
     /** A check that failed (offline, rate limit) tries again after this, not a day later. */
     private const val RETRY_AFTER_MS = 60 * 60 * 1000L
@@ -303,8 +303,10 @@ object AppUpdate {
     internal fun parseRelease(json: JSONObject): Release? {
         val version = json.optString("tag_name").removePrefix("v").ifBlank { return null }
         val assets = json.optJSONArray("assets") ?: return null
-        val apk = (0 until assets.length()).map { assets.getJSONObject(it) }
-            .firstOrNull { it.optString("name") == APK_ASSET } ?: return null
+        val apk = (0 until assets.length()).map { assets.getJSONObject(it) }.let { list ->
+            list.firstOrNull { it.optString("name") == APK_ASSET }
+                ?: list.firstOrNull { it.optString("name").endsWith(".apk", ignoreCase = true) }
+        } ?: return null
         return Release(
             version = version,
             apkUrl = apk.optString("browser_download_url").ifBlank { return null },
