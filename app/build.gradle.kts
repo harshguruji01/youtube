@@ -11,9 +11,9 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.yuno"
+        applicationId = "com.harshguruji.prime"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 35
         versionCode = 3
         versionName = "1.1.1"
         buildConfigField("String", "GITHUB_RELEASES_REPO", "\"harshguruji01/youtube\"")
