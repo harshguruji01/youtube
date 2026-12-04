@@ -1,174 +1,145 @@
 <div align="center">
 
-<img src="fastlane/metadata/android/en-US/images/icon.png" alt="GuruTube Icon" width="120">
+<br/>
+<br/>
 
-# GuruTube
+<img src="app/src/main/res/drawable-nodpi/wordmark.png" alt="Yuno" width="240" />
 
-### A fast, private, and feature-rich YouTube client for Android
+<hr />
 
-**No ads · No tracking · No data collection**
+### An ad-free YouTube player for Android
 
-<img src="fastlane/metadata/android/en-US/images/featureGraphic.png" alt="GuruTube Feature Graphic" width="100%">
+<br/>
 
-<br>
+[![Latest release](https://img.shields.io/github/v/release/danielkanan/Yuno?style=for-the-badge&labelColor=0d1117)](https://github.com/danielkanan/Yuno/releases)
+[![License](https://img.shields.io/github/license/danielkanan/Yuno?style=for-the-badge&labelColor=0d1117)](https://github.com/danielkanan/Yuno/blob/main/LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/danielkanan/Yuno/total?style=for-the-badge&labelColor=0d1117)](https://github.com/danielkanan/Yuno/releases)
 
-<p>
-  <a href="https://github.com/harshguruji01/GuruTube/releases/latest">
-    <img src="https://img.shields.io/github/v/release/harshguruji01/GuruTube?style=flat-square&color=10b981" alt="Latest Release">
-  </a>
-  <a href="https://github.com/harshguruji01/GuruTube/stargazers">
-    <img src="https://img.shields.io/github/stars/harshguruji01/GuruTube?style=flat-square&color=fbbf24" alt="GitHub Stars">
-  </a>
-  <a href="https://github.com/harshguruji01/GuruTube/network/members">
-    <img src="https://img.shields.io/github/forks/harshguruji01/GuruTube?style=flat-square&color=fbbf24" alt="GitHub Forks">
-  </a>
-  <a href="https://github.com/harshguruji01/GuruTube/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/harshguruji01/GuruTube?style=flat-square&color=3b82f6" alt="License">
-  </a>
-  <img src="https://img.shields.io/badge/Android-API%2024%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android API 24+">
-  <img src="https://img.shields.io/badge/Kotlin-100%25-B125EA?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin">
-</p>
+<br/>
 
-<p>
-  <img src="https://img.shields.io/github/downloads/harshguruji01/GuruTube/total?style=flat-square&color=3b82f6&logo=github" alt="Total Downloads">
-</p>
+[**Download**](#download) · [**Features**](#features) · [**Building**](#building) · [**Disclaimer**](#disclaimer)
 
-<br>
-
-<a href="https://github.com/harshguruji01/GuruTube/releases/latest">
-  <img src="https://img.shields.io/badge/GET%20IT%20ON-GitHub-000000?style=for-the-badge&logo=github&logoColor=white" height="50" alt="Get it on GitHub">
-</a>
-
-<br><br>
-
-<sub>Use <b>Obtainium</b> to receive updates directly from GuruTube's GitHub releases.</sub>
+<br/>
 
 </div>
 
----
-
-## Features
-
-* **Fluid Glass UI:** A modern, dynamic, and smooth full-screen browsing experience.
-* **Background Playback:** Continue listening with full media controls.
-* **Picture-in-Picture:** Watch videos while using other apps.
-* **Comments and Replies:** Browse comments and view replies.
-* **Multi-language Subtitles:** Watch content with subtitle support.
-* **Incognito Mode:** Browse without affecting personalized recommendations.
-* **High-Quality Downloads:** Download supported content in high quality.
-* **Gesture Controls:** Control brightness, volume, and playback with gestures.
-* **Orientation Controls:** Easily switch between portrait and landscape modes.
-* **Subscription Management:** Subscribe to and manage channels without a Google account.
-* **Privacy First:** No ads, tracking, or data collection.
-
-### Personalized Recommendations
-
-GuruTube includes a lightweight recommendation system that learns from user activity to provide more relevant video suggestions.
-
-Recommendation learning can be paused, and learned data can be cleared at any time from the app settings.
-
----
-
-## Screenshots
-
-<div align="center">
-
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/homescreen.png" width="18%" alt="Home Screen">
-&nbsp;
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playerscreen.png" width="18%" alt="Player Screen">
-&nbsp;
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/subscriptions.png" width="18%" alt="Subscriptions Screen">
-&nbsp;
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/settings.png" width="18%" alt="Settings Screen">
-&nbsp;
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/searchscreen.png" width="18%" alt="Search Screen">
-
-</div>
-
----
-
-## Technology Stack
-
-| Category                 | Technology         | Description                                    |
-| ------------------------ | ------------------ | ---------------------------------------------- |
-| **Architecture**         | MVVM               | Model-View-ViewModel architecture              |
-|                          | Clean Architecture | Separation between Domain, Data, and UI layers |
-|                          | Repository Pattern | Centralized data access and management         |
-| **Kotlin and Reactive**  | Kotlin Coroutines  | Asynchronous and background operations         |
-|                          | StateFlow          | Reactive UI state management                   |
-| **UI**                   | Jetpack Compose    | Modern declarative Android UI                  |
-|                          | Material Design 3  | Modern components and dynamic theming          |
-|                          | Compose Animations | Smooth transitions and UI animations           |
-| **Storage**              | Room Database      | Local storage for user metadata                |
-|                          | Jetpack DataStore  | User preferences and application settings      |
-| **Media and Networking** | AndroidX Media3    | Video and audio playback                       |
-|                          | Coil 3             | Image loading and caching                      |
-|                          | NewPipeExtractor   | Stream and metadata extraction                 |
-|                          | OkHttp             | HTTP networking                                |
-| **Background and DI**    | Hilt (Dagger)      | Dependency injection                           |
-|                          | WorkManager        | Reliable background tasks and downloads        |
-| **Build Tools**          | KSP                | Kotlin Symbol Processing                       |
-|                          | Version Catalogs   | Centralized dependency and version management  |
-
----
-
-## Acknowledgements
-
-GuruTube would not have been possible without the work of the open-source community.
-Special thanks to:
-* NewPipe
-* NewPipe Extractor
-* LibreTube
-* PipePipe
-* Flow
----
-
-## Important Notice
-
-> [!WARNING]
-> Publishing this application on the Google Play Store may violate Google's policies and/or the platform's terms of service. Always review the applicable policies and terms before distributing the application.
-
----
-
-## License and Code Usage
-
-GuruTube is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
-
-You are free to:
-
-* Use the source code.
-* Study how the application works.
-* Modify the source code.
-* Fork the project.
-* Redistribute copies of the project.
-
-### If You Modify or Redistribute GuruTube
-
-When distributing a modified or derivative version of GuruTube, you must comply with the GPL-3.0 license.
-
-This includes:
-* Keeping GPL-covered code under the GPL-3.0 license.
-* Providing the corresponding source code when required by the license.
-* Preserving applicable copyright and license notices.
-* Making GPL-covered source code available to recipients under GPL-3.0.
-* Clearly documenting significant changes made to the original code.
-
-For the complete license terms, see the [LICENSE](LICENSE) file.
-
----
-
-## Support GuruTube
-
-If you enjoy using GuruTube and would like to support its continued development, consider becoming a patron.
-
-Your support helps with continued development, maintenance, bug fixes, and future improvements.
+> [!IMPORTANT]
+> Yuno is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
 
 ---
 
 <div align="center">
 
-### If you enjoy GuruTube, consider giving the project a star
+<table width="100%">
+  <tr>
+    <td width="33%"><img src="docs/screens/home.jpg" alt="Home" width="100%" /></td>
+    <td width="33%"><img src="docs/screens/search.jpg" alt="Search" width="100%" /></td>
+    <td width="33%"><img src="docs/screens/shorts.jpg" alt="Shorts" width="100%" /></td>
+  </tr>
+</table>
 
-It helps more people discover the project and supports its continued development.
+<h1><a id="features"></a>Features</h1>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+
+#### Playback
+- **Search and play** YouTube with no sign-in required.
+- **Up to 1080p** — video and audio as separate streams, merged through generated DASH manifests (avoids YouTube throttling).
+- **Player controls on the video:** ±10 s skip, draggable scrubber, chapters and SponsorBlock marks, quality and captions; controls auto-hide after 2 s.
+- **Mini-player morph** — swipe the player down to minimize (it follows your finger) or swipe the mini-player up to expand; live video in the mini-player.
+- **Background audio** with a media notification.
+- **Queue** — long-press any video for Play next / Add to queue.
+- **Playback speed** (0.5×–3×, optional “remember for every video”) and **audio-only** mode.
+- **SponsorBlock** — per category Skip / Ask / Show / Off, with audio-fade skips and Undo.
+
+#### Player bar
+- While a video is open, the tab bar becomes the **player bar** (−10 · play · +10 · tools): quality, PiP, fullscreen, speed, chapters, and scrub with storyboard preview.
+
+    </td>
+    <td width="50%" valign="top">
+
+#### Shorts & feeds
+- **Shorts tab** — vertical feed (personalized when signed in). Frosted-glass bar with Like, Comments, Share, and channel subscribe.
+- **Shorts bank** — the next 10 unseen shorts are cached on disk (~100–150 MB) so they start instantly; seen shorts are forgotten and refilled in the background.
+- **Home & Subscriptions** when signed in; **Library** for history, playlists, Watch later, and liked videos.
+
+#### Account & community
+- **Optional Google sign-in** — full sync: recommendations, subscriptions, history, likes, subscribes, Save, Watch later, watch history, and **comment/reply posting**.
+- Session cookies stored **AES-GCM encrypted** (Android Keystore).
+- **Comments** with avatars, replies, and likes (signed in).
+- **Self-update** from GitHub releases when a newer APK is published.
+
+    </td>
+  </tr>
+</table>
+
+</div>
+
+---
+
+<div align="center">
+
+<h1><a id="download"></a>Download</h1>
+
+**[Yuno.apk](https://github.com/danielkanan/Yuno/releases/latest/download/Yuno.apk)** — latest release. Open it on your phone and allow installs from your browser; updates install over the previous build.
+
+Publishing: bump `versionName` / `versionCode` in `app/build.gradle.kts`, then run `scripts/publish-apk.sh`.
+
+</div>
+
+---
+
+<div align="center">
+
+<h1><a id="building"></a>Building</h1>
+
+Android SDK (compileSdk 36) and JDK 17+. Android Studio’s bundled JDK works:
+
+```sh
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+./gradlew assembleDebug      # app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleRelease    # R8-shrunk, debug-signed — judge feel on this build
+./gradlew testDebugUnitTest  # InnerTube / parser tests
+```
+
+Key paths: `app/src/main/java/com/yuno/` (player, feeds, Shorts, service).
+
+</div>
+
+---
+
+<div align="center">
+
+<h2>Credits</h2>
+
+- [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor): YouTube data, GPL-3.0
+- [AndroidX Media3](https://github.com/androidx/media): playback
+- [SponsorBlock](https://sponsor.ajay.app): sponsor segments, CC BY-NC-SA 4.0 (planned)
+- [essopsp](https://github.com/essopsp): the idea of a Shorts tab ([#10](https://github.com/deciocrytek/Skipii/pull/10))
+- [@o0ir4](https://www.threads.com/@o0ir4): reported the layout on Arabic (right-to-left) phones (0.5.64)
+- [nsk-47](https://github.com/nsk-47): found the gap under Appearance on large font sizes ([#24](https://github.com/deciocrytek/Skipii/issues/24), 0.5.65); the fullscreen quality sheet covering the video ([#25](https://github.com/deciocrytek/Skipii/issues/25)) and wider thumbnails ([#27](https://github.com/deciocrytek/Skipii/issues/27)), 0.5.68
+- [BaooRaami](https://github.com/BaooRaami): controls on the video ([#28](https://github.com/deciocrytek/Skipii/issues/28)) and the cut-off channel line on feed cards ([#27](https://github.com/deciocrytek/Skipii/issues/27)), 0.5.68
+- [usa2525-code](https://github.com/usa2525-code): the What's new sheet before updating ([#30](https://github.com/deciocrytek/Skipii/issues/30)), 0.5.68
+
+<h1><a id="disclaimer"></a>Disclaimer</h1>
+
+Yuno is an independent, sideloaded **YouTube player**. It is **not** associated with Google LLC, YouTube, or any of their services. It is not distributed through the Play Store.
+
+* **No hosting:** Yuno does not host videos; it plays streams from YouTube via [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor).
+* **Your responsibility:** Use aligns with YouTube’s Terms of Service and your local laws. Google may suspend accounts used with unofficial clients.
+* **SponsorBlock** data is CC BY-NC-SA 4.0 ([SponsorBlock](https://sponsor.ajay.app)); non-commercial use only.
+* **Copyleft:** GPL-3.0 (required by NewPipeExtractor). See [LICENSE](LICENSE).
+
+</div>
+
+---
+
+<div align="center">
+
+<h1><a id="license"></a>License</h1>
+
+This project is licensed under the **GNU General Public License v3.0 (GPLv3)**. See [LICENSE](LICENSE).
 
 </div>

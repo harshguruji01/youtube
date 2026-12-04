@@ -1,57 +1,33 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlinCompose)
-    alias(libs.plugins.hilt)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.kotlinSerialization)
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
-    namespace = "com.arslandaim.playtube"
+    namespace = "com.yuno"
     compileSdk = 37
 
-    val gitCommitSha: String = try {
-        ProcessBuilder("git", "rev-parse", "--short", "HEAD")
-            .directory(rootDir)
-            .start()
-            .inputStream
-            .bufferedReader()
-            .readText()
-            .trim()
-            .ifBlank { "d010f54" }
-    } catch (_: Throwable) {
-        "d010f54"
-    }
-
     defaultConfig {
-        applicationId = "com.harshguruji.play"
-        minSdk = 24
-        targetSdk = 35
-
-        versionCode = 19
-        versionName = "1.0.1"
-
-        buildConfigField("String", "GIT_COMMIT_SHA", "\"$gitCommitSha\"")
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    signingConfigs {
-        create("release") {
-            storeFile = file("release.keystore")
-            storePassword = "hptubepass"
-            keyAlias = "hptube"
-            keyPassword = "hptubepass"
-            enableV1Signing = true
-            enableV2Signing = true
-        }
+        applicationId = "com.yuno"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 3
+        versionName = "1.1.1"
+        buildConfigField("String", "GITHUB_RELEASES_REPO", "\"harshguruji01/youtube\"")
     }
 
     buildTypes {
         release {
+            // Judge speed and smoothness on this build type, never on debug.
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            // Sideloaded personal build: the debug key is fine until there's a reason
+            // to distribute it.
+            signingConfig = signingConfigs.getByName("debug")
+            // ML Kit's translator (captions) is the app's only native code, ~16 MB per CPU type: phones only
+            // (64- and 32-bit ARM). Debug keeps x86 for the emulator.
+            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -60,99 +36,75 @@ android {
     }
 
     compileOptions {
-        // Enforces core library desugaring for Java 17 capabilities on minSdk 24
-        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // NewPipeExtractor uses java.nio / java.time APIs that need desugaring below API 33.
+        isCoreLibraryDesugaringEnabled = true
     }
-
-    buildFeatures {
-        compose = true
-        buildConfig = true
+    kotlinOptions {
+        jvmTarget = "17"
+        // The SF Symbols artifact is built with a newer Kotlin than this project;
+        // its generated ImageVector data uses nothing this compiler can't read.
+        freeCompilerArgs += "-Xskip-metadata-version-check"
     }
-}
+    buildFeatures { compose = true; buildConfig = true }
 
-// Explicitly enforce Java 17 bytecode compatibility for Kotlin compilation
-kotlin {
-    jvmToolchain(21)
+    packaging {
+        // Compressed in the APK (unpacked on install): the translator's library shrinks from 16 MB to under 7.
+        jniLibs { useLegacyPackaging = true }
+        resources {
+            excludes += listOf("META-INF/AL2.0", "META-INF/LGPL2.1", "META-INF/*.kotlin_module", "META-INF/DEPENDENCIES")
+        }
+    }
 }
 
 dependencies {
-    // Bridges modern Java APIs (like URLEncoder methods) down to Android 11 and below
-    coreLibraryDesugaring(libs.desugar.jdk.libs)
+    val composeBom = platform("androidx.compose:compose-bom:2024.09.03")
+    val media3 = "1.10.1"
 
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.composeMaterialIconsExtended)
-    implementation(libs.datastore.preferences)
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.lifecycle.runtime.compose)
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.5")
 
-    implementation(libs.androidx.core.splashscreen)
-    implementation(libs.material)
+    implementation(composeBom)
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.activity:activity-compose:1.10.1")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-graphics")
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-extended")
 
-    // Hilt
-    implementation(libs.hilt.android)
-    debugImplementation(libs.leakcanary)
-    ksp(libs.hilt.compiler)
-    implementation(libs.hilt.navigation.compose)
-    implementation(libs.hilt.work)
-    ksp(libs.hilt.androidx.compiler)
+    // Custom nav/player glyphs live in-tree ([YunoIcons]); SF Symbols for the rest.
+    // Non-transitive dependency.
+    implementation("com.github.cosmictaserdev-creator.Jetpack_SF_Symbols:sfsymbols-android:1.1.1") {
+        isTransitive = false
+    }
 
-    // Room
-    implementation(libs.room.runtime)
-    implementation(libs.room.ktx)
-    ksp(libs.room.compiler)
+    implementation("androidx.media3:media3-exoplayer:$media3")
+    implementation("androidx.media3:media3-exoplayer-dash:$media3")
+    implementation("androidx.media3:media3-exoplayer-hls:$media3")
+    implementation("androidx.media3:media3-datasource-okhttp:$media3")
+    implementation("androidx.media3:media3-session:$media3")
+    implementation("androidx.media3:media3-ui-compose:$media3")
 
-    // Media3
-    implementation(libs.media3.exoplayer)
-    implementation(libs.media3.exoplayer.hls)
-    implementation(libs.media3.exoplayer.dash)
-    implementation(libs.media3.ui)
-    implementation(libs.media3.session)
-    implementation(libs.media3.datasource.okhttp)
+    implementation("com.github.TeamNewPipe:NewPipeExtractor:v0.26.5")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("io.coil-kt:coil-compose:2.7.0")
+    // Artist-page colours, read off the channel banner (ArtworkPalette).
+    implementation("androidx.palette:palette:1.0.0")
+    implementation("com.google.guava:guava:33.3.1-android")
+    // Captions translated on the phone (YouTube refuses its own auto-translate): a model per language, downloaded on first use.
+    implementation("com.google.mlkit:translate:17.0.3")
+    // The bell's new-video check runs every 15 minutes with no window open (NewVideos).
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
+    // Foldables: where the fold runs and whether the phone is half open (Adaptive.kt).
+    implementation("androidx.window:window:1.3.0")
+    // Backdrop frost for the liquid-glass nav (Telegram-like Haze).
+    implementation("dev.chrisbanes.haze:haze:1.6.10")
+    implementation("dev.chrisbanes.haze:haze-materials:1.6.10")
 
-    // Coil
-    implementation(libs.coil.compose)
-    implementation(libs.coil.network.okhttp)
-
-    // Navigation
-    implementation(libs.navigation.compose)
-
-    // WorkManager
-    implementation(libs.work.runtime.ktx)
-
-    // NewPipe Extractor
-    implementation(libs.newpipe.extractor)
-
-    // OkHttp
-    implementation(libs.okhttp)
-    implementation(libs.errorproneAnnotations)
-
-    // JSON
-    implementation(libs.gson)
-    implementation(libs.kotlinx.serialization.json)
-
-    debugImplementation(libs.leakcanary.android)
-
-    // Ktor
-    implementation(libs.ktor.client.core)
-    implementation(libs.ktor.client.okhttp)
-    implementation(libs.ktor.client.content.negotiation)
-    implementation(libs.ktor.serialization.kotlinx.json)
-
-    testImplementation(libs.junit)
-    testImplementation(libs.mockk)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
-    debugImplementation(libs.androidx.compose.ui.tooling)
+    // Parser tests run on the JVM against real InnerTube responses (src/test/resources).
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }

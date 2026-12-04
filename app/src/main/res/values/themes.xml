@@ -1,23 +1,26 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.GuruTube" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:windowBackground">#0F0F0F</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
+    <style name="Theme.Yuno" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_light</item>
+        <!-- API 31+ only reads these. The mark is its own drawable (ic_splash),
+             not the adaptive launcher icon: that one is masked into a circle and
+             its gradient background comes out as a red plate. Duration 0 so the
+             icon isn't an animation the splash waits on. -->
+        <item name="android:windowSplashScreenBackground">@color/window_light</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
     </style>
 
-    <!-- Modern SplashScreen theme -->
-    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <!-- Background color of the splash screen -->
-        <item name="windowSplashScreenBackground">#010101</item>
-        <!-- Icon to be displayed -->
-        <item name="windowSplashScreenAnimatedIcon">@drawable/logo</item>
-        <!-- Icon background color (Required for some Android 12 implementations and good for consistency) -->
-        <item name="windowSplashScreenIconBackgroundColor">#010101</item>
-        <!-- Duration the splash screen will be displayed -->
-        <item name="windowSplashScreenAnimationDuration">800</item>
-        <!-- The theme to use after the splash screen is finished -->
-        <item name="postSplashScreenTheme">@style/Theme.GuruTube</item>
+    <!-- The player sheet is positioned by us. A dialog animation would slide
+         the page and a second copy of the picture before the first frame. -->
+    <style name="Theme.Yuno.PlayerSheet" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 </resources>
