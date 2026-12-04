@@ -11,11 +11,11 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.harshguruji.prime"
+        applicationId = "com.harshguruji.yt"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.2.0"
         buildConfigField("String", "GITHUB_RELEASES_REPO", "\"harshguruji01/youtube\"")
     }
 

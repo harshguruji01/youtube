@@ -3,65 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms &amp; Conditions — Prime</title>
-  <meta name="description" content="Terms &amp; Conditions for Prime (prime.yt.webguruji.online) — Ad-Free Android YouTube Client (YouTube Prime) by HarshGuruJi." />
+  <title>Terms &amp; Conditions — Prime YT by HarshGuruJi</title>
+  <meta name="description" content="Terms &amp; Conditions for Prime YT (prime.yt.webguruji.online) by HarshGuruJi." />
+  <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="canonical" href="https://prime.yt.webguruji.online/terms/" />
+  <link rel="stylesheet" href="/footer-premium.css" />
   <style>
-    :root { --bg:#07090f; --card:#0f1422; --border:rgba(148,163,184,0.16); --text:#f1f5f9; --muted:#94a3b8; --accent:#ff1744; }
+    :root { --bg:#07080d; --bg-elev:#0e111a; --card:rgba(17,21,33,0.82); --border:rgba(255,255,255,0.1); --text:#f8fafc; --muted:#94a3b8; --red:#ff1744; --gold:#ffd166; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
-    a { color:var(--accent); text-decoration:none; }
+    body { margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; background-image:radial-gradient(ellipse 75% 40% at 50% -10%, rgba(255,23,68,0.16), transparent); }
+    a { color:#ff6b81; text-decoration:none; }
     a:hover { text-decoration:underline; }
-    header { border-bottom:1px solid var(--border); background:rgba(7,9,15,0.88); backdrop-filter:blur(12px); position:sticky; top:0; z-index:20; }
-    .wrap { max-width:920px; margin:0 auto; padding:0 20px; }
-    .nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; min-height:64px; padding:8px 0; }
-    .brand { font-weight:800; font-size:1.1rem; color:var(--text); }
-    .links { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
-    .links a { color:var(--muted); }
-    .links a:hover { color:var(--text); }
-    main { padding:44px 0 64px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; border-top:3px solid var(--accent); }
-    h1 { margin:0 0 8px; font-size:clamp(1.7rem,3.5vw,2.4rem); letter-spacing:-0.02em; }
+    .container { max-width:1160px; margin:0 auto; padding:0 22px; width:100%; }
+    .site-nav { position:sticky; top:0; z-index:90; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); background:rgba(7,8,13,0.8); border-bottom:1px solid var(--border); }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; min-height:70px; gap:16px; }
+    .brand { display:inline-flex; align-items:center; gap:11px; font-weight:800; font-size:1.18rem; color:var(--text); text-decoration:none; }
+    .brand img { width:38px; height:38px; object-fit:contain; border-radius:10px; }
+    .brand-sub { display:block; font-size:0.7rem; font-weight:600; color:var(--gold); line-height:1.1; }
+    .nav-links { display:flex; align-items:center; gap:6px; list-style:none; margin:0; padding:0; }
+    .nav-links a { padding:8px 13px; border-radius:10px; font-size:0.91rem; font-weight:500; color:var(--muted); text-decoration:none; }
+    .nav-links a:hover, .nav-links a.active { color:var(--text); background:rgba(255,255,255,0.08); }
+    .nav-actions { display:flex; align-items:center; gap:10px; }
+    .btn-primary { display:inline-flex; align-items:center; padding:9px 16px; border-radius:10px; font-weight:700; font-size:0.86rem; background:linear-gradient(135deg,#ff1744,#d90429); color:#fff; text-decoration:none; }
+    .menu-btn { display:none; width:40px; height:40px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:1.2rem; cursor:pointer; }
+    main { flex:1; padding:48px 0 68px; }
+    .doc-card { max-width:860px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-top:3px solid var(--red); border-radius:18px; padding:30px; }
+    h1 { margin:0 0 8px; font-size:clamp(1.8rem,3.4vw,2.45rem); letter-spacing:-0.02em; }
     .meta { color:var(--muted); font-size:0.9rem; margin-bottom:24px; }
     h2 { margin:24px 0 8px; font-size:1.2rem; color:#e2e8f0; }
     p, li { color:var(--muted); }
     ul { padding-left:20px; }
-    code { background:rgba(148,163,184,0.12); padding:2px 6px; border-radius:5px; color:var(--text); font-size:0.9em; }
-    footer { border-top:1px solid var(--border); padding:26px 0; font-size:0.86rem; color:var(--muted); }
-    .f-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+    code { background:rgba(255,255,255,0.08); padding:2px 6px; border-radius:5px; color:var(--text); font-size:0.9em; }
+    @media (max-width:760px) {
+      .menu-btn { display:inline-grid; place-items:center; }
+      .nav-links { display:none; position:absolute; top:70px; left:0; right:0; flex-direction:column; align-items:stretch; background:var(--bg-elev); border-bottom:1px solid var(--border); padding:14px 20px; }
+      .nav-links.open { display:flex; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a href="/" class="brand">Prime</a>
-      <nav class="links">
-        <a href="/">Home</a>
-        <a href="/about/">About</a>
-        <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="/terms/">Terms</a>
-        <a href="/disclaimer/">Disclaimer</a>
-        <a href="/cookie-policy/">Cookies</a>
-        <a href="/contact/">Contact</a>
-      </nav>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/logo.png" alt="Prime YT Logo" />
+        <span>Prime YT<span class="brand-sub">by HarshGuruJi</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#faq">Install Guide</a></li>
+        <li><a href="/about/" class="">About</a></li>
+        <li><a href="/privacy-policy/" class="">Privacy</a></li>
+        <li><a href="/terms/" class="active">Terms</a></li>
+        <li><a href="/contact/" class="">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/Prime%20YT.apk" download="Prime YT.apk" class="btn-primary">Download APK</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
     </div>
   </header>
-  <main class="wrap">
-    <article class="card">
+
+  <main class="container">
+    <article class="doc-card">
       <h1>Terms &amp; Conditions</h1>
-      <div class="meta">Effective Date: December 4, 2026 &nbsp;&bull;&nbsp; Prime (<code>prime.yt.webguruji.online</code>) &mdash; Ad-Free Android YouTube Client (YouTube Prime)</div>
-      <p>By downloading or using <strong>Prime</strong> (<code>Prime.apk</code>), you agree to use the application for personal, non-commercial viewing.</p>
-<h2>1. Signed Releases</h2>
-<p>Official builds are signed by <code>CN=HarshGuruJi, OU=Prime, O=HarshGuruJi</code> (APK Signature Scheme v2 + v3). Verify the SHA-256 hash on our homepage before installing.</p>
+      <div class="meta">Effective Date: December 4, 2026 &nbsp;&bull;&nbsp; Prime YT (<code>prime.yt.webguruji.online</code>)</div>
+      <p>By downloading or using <strong>Prime YT</strong> (<code>Prime YT.apk</code>), you agree to use the application for personal, non-commercial viewing.</p>
+<h2>1. Package &amp; Signature</h2>
+<p>Official builds use package ID <code>com.harshguruji.yt</code> and are signed with HarshGuruJi's release keystore (APK Signature Scheme v2 + v3).</p>
 <h2>2. Open-Source &amp; Upstream</h2>
-<p>Prime incorporates open-source components under GPLv3/Apache/MIT licenses.</p>
+<p>Prime YT incorporates open-source components under GPLv3, Apache 2.0, and MIT licenses.</p>
     </article>
   </main>
-  <footer>
-    <div class="wrap f-row">
-      <span>&copy; 2026 Prime by HarshGuruJi. All rights reserved.</span>
-      <span><a href="/privacy-policy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/disclaimer/">Disclaimer</a> &middot; <a href="/cookie-policy/">Cookies</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="https://webguruji.online/">HarshGuruJi</a></span>
-    </div>
-  </footer>
+
+  <footer class="footer"></footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (menuBtn && navLinks) menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  </script>
+  <script src="/footer-premium.js" defer></script>
 </body>
 </html>
