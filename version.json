@@ -1,0 +1,9 @@
+{
+  "appName": "Prime",
+  "versionCode": 3,
+  "versionName": "1.1.1",
+  "releaseNotes": "• Rebranded to Prime (YouTube Prime) with new icon & header\n• Signed release build (APK Signature Scheme v2 + v3) by HarshGuruJi\n• 1080p DASH streaming, SponsorBlock, Background Play & PiP",
+  "downloadUrl": "https://prime.yt.webguruji.online/Prime.apk",
+  "apkSize": 24952120,
+  "sha256": "8930E71452A8542651C74CA3296FEF474FAD59A699BBC1D02D3A1C7BE70F5EE0"
+}
