@@ -1,97 +1,167 @@
-﻿/**
- * Prime YT by HarshGuruJi — Global Premium Footer (Doodle Crew Edition)
- * Tailored for prime.yt.webguruji.online with site-specific navigation & branding
+/**
+ * HarshGuruJi Global Premium Footer — Doodle Crew Edition
+ * Hand-drawn sketchbook aesthetic with living SVG characters, doodles & full interactive navigation
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Guarantee HarshGuruJi Universal Loading Lines (@ruhith369 / 21st.dev)
+  try {
+    if (!document.querySelector('link[href*="loading-lines.css"]')) {
+      const llCss = document.createElement('link');
+      llCss.rel = 'stylesheet';
+      llCss.href = 'loading-lines.css';
+      document.head.appendChild(llCss);
+    }
+    if (!window.renderHarshLoader && !document.querySelector('script[src*="loading-lines.js"]')) {
+      const llScript = document.createElement('script');
+      llScript.src = 'loading-lines.js';
+      llScript.defer = true;
+      document.body.appendChild(llScript);
+    }
+  } catch(e) {}
+
+  // Ensure Google AdSense on public content pages
+  const isNoIndex = document.querySelector('meta[name="robots"][content*="noindex"]');
+  const path = (window.location.pathname || '').toLowerCase();
+  const isRestricted = isNoIndex || 
+                       path.includes('admin') || 
+                       path.includes('login') || 
+                       path.includes('signup') || 
+                       path.includes('reset-password') || 
+                       path.includes('consent');
+
+  if (!isRestricted) {
+    if (!document.querySelector('meta[name="google-adsense-account"]')) {
+      const meta = document.createElement('meta');
+      meta.name = 'google-adsense-account';
+      meta.content = 'ca-pub-7706204118195419';
+      document.head.appendChild(meta);
+    }
+    if (!document.querySelector('script[src*="pagead2.googlesyndication.com"]')) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7706204118195419';
+      document.head.appendChild(script);
+    }
+  }
+
   const MAIN_SITE = 'https://webguruji.online';
 
-  document.querySelectorAll('footer.footer, footer.site-footer, footer.hg-global-footer, #footer-placeholder').forEach(el => el.remove());
+  // Remove existing footers if any
+  document.querySelectorAll('footer.footer, footer.hg-global-footer, footer.relative.z-20, #footer-placeholder').forEach(el => el.remove());
 
   const currentYear = new Date().getFullYear();
+  const isPaymentPage = window.location.hostname.startsWith('payment') || 
+                        window.location.pathname.includes('payment') ||
+                        document.title.toLowerCase().includes('payment') ||
+                        document.getElementById('step1Card') !== null ||
+                        window.__IS_PAYMENT_PAGE__ === true;
 
+  // Create footer container
   const footer = document.createElement('footer');
   footer.className = 'hg-global-footer dcf';
   footer.setAttribute('data-play', '0');
   footer.setAttribute('data-interactive', '1');
 
-  const squiggle = `<svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg>`;
-
+  // Inject markup
   footer.innerHTML = `
+    <!-- Top Band: Brand, Blurb, Search & Navigation Columns (Hidden on payment page) -->
+    ${isPaymentPage ? '' : `
     <div class="dcf-top dcf-rise" style="--d: 0ms;">
       <div class="dcf-brand-area">
         <div class="dcf-brand">
-          <a href="/" class="dcf-logo" aria-label="Prime YT Home">
-            <img src="/logo.png" alt="Prime YT" style="width:28px;height:28px;border-radius:6px;object-fit:contain;" />
+          <a href="${MAIN_SITE}/" class="dcf-logo" aria-label="HarshGuruJi Home">
+            <img src="${MAIN_SITE}/logo.png" alt="HarshGuruJi" style="width:28px;height:28px;border-radius:6px;object-fit:contain;" />
           </a>
-          <a href="/" class="dcf-brandname">Prime YT</a>
+          <a href="${MAIN_SITE}/" class="dcf-brandname">HarshGuruJi</a>
         </div>
         <p class="dcf-blurb">
-          Prime YT by HarshGuruJi is a fast, ad-free Android YouTube client with 1080p DASH streaming, SponsorBlock, Background Play, and Picture-in-Picture.
+          HarshGuruJi is a premium digital platform for learning, AI, tools, knowledge, games, and useful online resources. Learn • Create • Explore • Build.
         </p>
         <div class="dcf-search">
-          <input type="text" id="hg-footer-search-input" placeholder="Search Prime YT pages..." aria-label="Search Prime YT pages" />
-          <button type="button" id="hg-footer-search-btn" aria-label="Search">Go</button>
+          <input type="text" id="hg-footer-search-input" placeholder="Search HarshGuruJi..." aria-label="Search HarshGuruJi" />
+          <button type="button" id="hg-footer-search-btn" aria-label="Search">Search</button>
         </div>
       </div>
 
       <nav class="dcf-cols" aria-label="Footer Navigation">
         <div class="dcf-col">
-          <h5 class="dcf-coltitle">Prime YT</h5>
+          <h5 class="dcf-coltitle">Platform</h5>
           <ul>
-            <li><a href="/" class="dcf-link"><span>Home</span>${squiggle}</a></li>
-            <li><a href="/#features" class="dcf-link"><span>Features</span>${squiggle}</a></li>
-            <li><a href="/Prime%20YT.apk" download="Prime YT.apk" class="dcf-link"><span>Download APK</span>${squiggle}</a></li>
-            <li><a href="/version.json" class="dcf-link"><span>Version Manifest</span>${squiggle}</a></li>
+            <li><a href="${MAIN_SITE}/" class="dcf-link"><span>HarshGuruJi Home</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/ai-hub/" class="dcf-link"><span>AI Hub</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/daily-special/" class="dcf-link"><span>Daily Special</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/dashboard/" class="dcf-link"><span>Dashboard</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/explore/" class="dcf-link"><span>Explore</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
           </ul>
         </div>
 
         <div class="dcf-col">
-          <h5 class="dcf-coltitle">Highlights</h5>
+          <h5 class="dcf-coltitle">Tools</h5>
           <ul>
-            <li><a href="/#features" class="dcf-link"><span>1080p DASH</span>${squiggle}</a></li>
-            <li><a href="/#features" class="dcf-link"><span>SponsorBlock</span>${squiggle}</a></li>
-            <li><a href="/#features" class="dcf-link"><span>Background &amp; PiP</span>${squiggle}</a></li>
-            <li><a href="/#faq" class="dcf-link"><span>Install Guide</span>${squiggle}</a></li>
+            <li><a href="${MAIN_SITE}/free-tools/" class="dcf-link"><span>All Tools</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/explore/?search=Text" class="dcf-link"><span>Text Tools</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/explore/?search=Calculator" class="dcf-link"><span>Calculators</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/explore/?search=Converter" class="dcf-link"><span>Converters</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/explore/?search=Developer" class="dcf-link"><span>Dev Tools</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
           </ul>
         </div>
 
         <div class="dcf-col">
-          <h5 class="dcf-coltitle">Trust &amp; Legal</h5>
+          <h5 class="dcf-coltitle">Learning</h5>
           <ul>
-            <li><a href="/privacy-policy/" class="dcf-link"><span>Privacy Policy</span>${squiggle}</a></li>
-            <li><a href="/terms/" class="dcf-link"><span>Terms &amp; Conditions</span>${squiggle}</a></li>
-            <li><a href="/disclaimer/" class="dcf-link"><span>Disclaimer</span>${squiggle}</a></li>
-            <li><a href="/cookie-policy/" class="dcf-link"><span>Cookie Policy</span>${squiggle}</a></li>
+            <li><a href="${MAIN_SITE}/learning-hub/" class="dcf-link"><span>Learning Hub</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="https://books.webguruji.online" class="dcf-link"><span>NCERT Library</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/education/" class="dcf-link"><span>Education</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/learning/class-10-science/" class="dcf-link"><span>Class 10</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/learning/class/?class=9" class="dcf-link"><span>Class 9</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/learning/gk-quiz/" class="dcf-link"><span>Quizzes</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
           </ul>
         </div>
 
         <div class="dcf-col">
-          <h5 class="dcf-coltitle">Support &amp; Info</h5>
+          <h5 class="dcf-coltitle">Games & Apps</h5>
           <ul>
-            <li><a href="/about/" class="dcf-link"><span>About Prime YT</span>${squiggle}</a></li>
-            <li><a href="/contact/" class="dcf-link"><span>Contact &amp; Support</span>${squiggle}</a></li>
-            <li><a href="/sitemap.xml" class="dcf-link"><span>Sitemap</span>${squiggle}</a></li>
-            <li><a href="/robots.txt" class="dcf-link"><span>Robots.txt</span>${squiggle}</a></li>
+            <li><a href="https://store.webguruji.online" class="dcf-link"><span>GuruStore</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="https://chat.webguruji.online" class="dcf-link"><span>GuruChats</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="https://tube.webguruji.online/" class="dcf-link"><span>GuruTube</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/gaming-hub/" class="dcf-link"><span>Gaming Hub</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/ai-hub/" class="dcf-link"><span>AI Hub</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/Quiz India/" class="dcf-link"><span>Quiz India</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
           </ul>
         </div>
 
         <div class="dcf-col">
-          <h5 class="dcf-coltitle">Ecosystem</h5>
+          <h5 class="dcf-coltitle">Company & Legal</h5>
           <ul>
-            <li><a href="${MAIN_SITE}/" class="dcf-link"><span>HarshGuruJi</span>${squiggle}</a></li>
-            <li><a href="https://store.webguruji.online" class="dcf-link"><span>GuruStore</span>${squiggle}</a></li>
-            <li><a href="https://books.webguruji.online" class="dcf-link"><span>GuruBooks</span>${squiggle}</a></li>
-            <li><a href="https://study.webguruji.online" class="dcf-link"><span>GuruStudy</span>${squiggle}</a></li>
+            <li><a href="${MAIN_SITE}/about/" class="dcf-link"><span>About Us</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/contact/" class="dcf-link"><span>Contact Us</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/contributor/" class="dcf-link"><span>Contributors</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/privacy-policy/" class="dcf-link"><span>Privacy Policy</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/terms-and-conditions/" class="dcf-link"><span>Terms &amp; Conditions</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/disclaimer/" class="dcf-link"><span>Disclaimer</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="${MAIN_SITE}/cookie/" class="dcf-link"><span>Cookies Policy</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="dcf-col">
+          <h3 class="dcf-coltitle" style="font-size:inherit;margin:0 0 12px 0;">For Donation</h3>
+          <ul>
+            <li><a href="https://donate.webguruji.online/" class="dcf-link"><span>Support HarshGuruJi</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="https://donate.webguruji.online/#donate-box" class="dcf-link"><span>Donate via UPI</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
+            <li><a href="https://donate.webguruji.online/donation-policy.html" class="dcf-link"><span>Donation Policy</span><svg class="dcf-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5 C10 1 16 7 25 4 S40 1 50 4 S66 7 75 4 S90 1 99 4"/></svg></a></li>
           </ul>
         </div>
       </nav>
     </div>
+    `}
 
+    <!-- Center Stage: Giant Wordmark with Doodle Characters -->
     <div class="dcf-world" id="dcf-world">
       <div class="dcf-stage">
-        <h2 class="dcf-sr">PRIME YT</h2>
-        <svg id="dcf-svg" class="dcf-svg" viewBox="-24 -180 1440 240" role="group" aria-label="PRIME YT — meet the crew">
+        <h2 class="dcf-sr">HARSHGURUJI</h2>
+        <svg id="dcf-svg" class="dcf-svg" viewBox="-24 -180 1440 240" role="group" aria-label="HARSHGURUJI — meet the crew">
           <defs>
             <pattern id="dcf-hatch" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
               <line x1="0" y1="0" x2="0" y2="4.6" stroke="var(--dcf-ink)" stroke-width="1.25" />
@@ -102,44 +172,54 @@ document.addEventListener('DOMContentLoaded', () => {
             </filter>
           </defs>
 
+          <!-- Ground Line -->
           <g class="dcf-ground">
             <path class="dcf-draw" pathLength="1" d="M-10 6 Q120 4 240 7 Q380 9 520 6 Q680 4 820 7 Q980 9 1120 6 Q1260 5 1400 6" style="--d: 60ms;"></path>
             <path class="dcf-tufts dcf-fade" d="M60 6 l2 -8 M63 6 l1 -11 M66 6 l-1 -7 M240 6 l2 -9 M243 6 l1 -12 M246 6 l-1 -7 M580 6 l2 -8 M583 6 l1 -11 M586 6 l-1 -7 M920 6 l2 -8 M923 6 l1 -11 M926 6 l-1 -7 M1240 6 l2 -8 M1243 6 l1 -11 M1246 6 l-1 -7" style="--d: 560ms;"></path>
           </g>
 
+          <!-- Letters: HARSHGURUJI -->
           <g class="dcf-letters" id="dcf-letters-group"></g>
+
+          <!-- Crew Characters Layer -->
           <g id="dcf-crew-layer"></g>
         </svg>
 
+        <!-- Dynamic Speech Bubbles -->
         <div class="dcf-bubbles" id="dcf-bubbles-layer" aria-live="polite"></div>
       </div>
 
+      <!-- Falling / Floating Doodles -->
       <div class="dcf-doodles" id="dcf-doodles-layer" aria-hidden="true"></div>
 
+      <!-- CTA Section -->
       <div class="dcf-cta">
         <p class="dcf-tagline" id="dcf-tagline">
-          <span class="dcf-word">Prime </span><span class="dcf-word">YT </span><span class="dcf-word">by </span><span class="dcf-word">HarshGuruJi </span><span class="dcf-word">— </span><span class="dcf-word">smooth </span><span class="dcf-word">1080p </span><span class="dcf-word">playback </span><span class="dcf-word">with </span><span class="dcf-word">zero </span><span class="dcf-word">ads.</span>
+          <span class="dcf-word">A </span><span class="dcf-word">hand-drawn </span><span class="dcf-word">universe </span><span class="dcf-word">for </span><span class="dcf-word">curious </span><span class="dcf-word">minds, </span><span class="dcf-word">creators </span><span class="dcf-word">and </span><span class="dcf-word">builders.</span>
         </p>
+        ${isPaymentPage ? '' : `
         <div class="dcf-actions">
-          <a href="/Prime%20YT.apk" download="Prime YT.apk" class="dcf-btn is-solid">
+          <a href="${MAIN_SITE}/ai-hub/" class="dcf-btn is-solid">
             <svg class="dcf-icon" viewBox="-16 -16 32 32" width="18" height="18" fill="none"><path fill="#ffd23f" d="M3 -14 L-8 2 L-1 2 L-4 14 L8 -3 L1 -3 Z" /></svg>
-            <span>Download Prime YT.apk</span>
+            <span>Explore AI Hub</span>
           </a>
-          <a href="/#features" class="dcf-btn is-outline">
+          <a href="https://store.webguruji.online" target="_blank" rel="noopener noreferrer" class="dcf-btn is-outline">
             <svg class="dcf-icon" viewBox="-16 -16 32 32" width="18" height="18" fill="none"><path fill="#ffd23f" d="M0 -13 L3.6 -4.4 L13 -4 L5.8 2.2 L8.2 12 L0 6.6 L-8.2 12 L-5.8 2.2 L-13 -4 L-3.6 -4.4 Z" /></svg>
-            <span>Explore Features</span>
+            <span>Visit GuruStore</span>
           </a>
-          <a href="/#faq" class="dcf-btn is-outline">
+          <a href="https://books.webguruji.online" target="_blank" rel="noopener noreferrer" class="dcf-btn is-outline">
             <svg class="dcf-icon" viewBox="-16 -16 32 32" width="18" height="18" fill="none"><path fill="#ff5c7a" d="M0 11 C-6 6 -13 1 -13 -5 C-13 -10 -8 -13 -4 -11 C-2 -10 -1 -8 0 -6 C1 -8 2 -10 4 -11 C8 -13 13 -10 13 -5 C13 1 6 6 0 11 Z" /></svg>
-            <span>Install Guide</span>
+            <span>NCERT Books</span>
           </a>
         </div>
+        `}
       </div>
     </div>
 
+    <!-- Bottom Bar: Founder info, Copyright, Socials, Back to Top -->
     <div class="dcf-bar dcf-rise" style="--d: 120ms;">
       <a href="${MAIN_SITE}/owner/" class="dcf-founder" title="Meet Founder Harsh Patel" aria-label="Harsh Patel Founder Profile">
-        <img src="${MAIN_SITE}/harshlogo.png" alt="Harsh Patel" onerror="this.src='/logo.png'" />
+        <img src="${MAIN_SITE}/harshlogo.png" alt="Harsh Patel" onerror="this.src='${MAIN_SITE}/logo.png'" />
         <div class="dcf-founder-text">
           <span class="dcf-founder-name">Harsh Patel <span style="color:#60a5fa;">✓</span></span>
           <span class="dcf-founder-badge">Founder &amp; Owner</span>
@@ -147,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>
 
       <p class="dcf-copy">
-        &copy; <span id="hg-footer-year">${currentYear}</span> Prime YT by HarshGuruJi. All Rights Reserved.
+        &copy; <span id="hg-footer-year">${currentYear}</span> HarshGuruJi. All Rights Reserved. Made with ❤️ by HarshGuruJi.
       </p>
 
       <div class="dcf-socials-group">
@@ -182,26 +262,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.body.appendChild(footer);
 
+  // Search input handler
   const searchInput = document.getElementById('hg-footer-search-input');
   const searchBtn = document.getElementById('hg-footer-search-btn');
   if (searchInput && searchBtn) {
     const doSearch = () => {
-      const q = searchInput.value.trim().toLowerCase();
-      if (!q) return;
-      if (q.includes('privacy')) window.location.href = '/privacy-policy/';
-      else if (q.includes('term')) window.location.href = '/terms/';
-      else if (q.includes('disclaim')) window.location.href = '/disclaimer/';
-      else if (q.includes('cookie')) window.location.href = '/cookie-policy/';
-      else if (q.includes('about')) window.location.href = '/about/';
-      else if (q.includes('contact') || q.includes('support')) window.location.href = '/contact/';
-      else if (q.includes('download') || q.includes('apk')) window.location.href = '/Prime%20YT.apk';
-      else if (q.includes('install') || q.includes('faq')) window.location.href = '/#faq';
-      else window.location.href = '/#features';
+      const q = searchInput.value.trim();
+      if (q) window.open(`${MAIN_SITE}/explore/?search=${encodeURIComponent(q)}`, '_blank');
     };
     searchBtn.addEventListener('click', doSearch);
     searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') doSearch(); });
   }
 
+  // Back to top
   const toTopBtn = document.getElementById('dcf-totop-btn');
   if (toTopBtn) {
     toTopBtn.addEventListener('click', () => {
@@ -209,8 +282,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // DOODLE CREW ENGINE (Centered for "PRIME YT")
-  const word = 'PRIME YT';
+  // =========================================================================
+  // DOODLE CREW ENGINE (Mathematical layout, characters & physics)
+  // =========================================================================
+  const word = "HARSHGURUJI";
   const lettersGroup = document.getElementById('dcf-letters-group');
   const crewLayer = document.getElementById('dcf-crew-layer');
   const bubblesLayer = document.getElementById('dcf-bubbles-layer');
@@ -218,38 +293,42 @@ document.addEventListener('DOMContentLoaded', () => {
   const svg = document.getElementById('dcf-svg');
   const world = document.getElementById('dcf-world');
 
-  const letterAdvances = [125, 130, 85, 145, 120, 60, 125, 125];
-  let curX = 240;
+  // Word layout calculation
+  const letterAdvances = [135, 120, 125, 115, 135, 130, 125, 125, 120, 115, 60]; // Approximated for 11 chars
+  let curX = 20;
+  const letterPositions = [];
 
   for (let i = 0; i < word.length; i++) {
     const char = word[i];
-    const w = letterAdvances[i] || 120;
-    if (char !== ' ') {
-      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.setAttribute('class', 'dcf-letter');
-      g.style.setProperty('--d', `${160 + i * 70}ms`);
-      g.style.setProperty('--r', `${(Math.sin(i * 2.3) * 4).toFixed(2)}deg`);
+    const w = letterAdvances[i] || 115;
+    letterPositions.push({ x: curX, w: w, char: char });
 
-      g.innerHTML = `
-        <g class="dcf-glyph">
-          <text x="${curX}" y="0" font-size="160" font-weight="900" style="font-family: var(--dcf-display);" filter="url(#dcf-ink)">${char}</text>
-        </g>
-        <path class="dcf-dust" d="M${curX - 4} -6 l-12 -6 M${curX - 2} -14 l-10 -10 M${curX + w + 4} -6 l12 -6 M${curX + w + 2} -14 l10 -10"></path>
-      `;
-      lettersGroup.appendChild(g);
-    }
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'dcf-letter');
+    g.style.setProperty('--d', `${160 + i * 70}ms`);
+    g.style.setProperty('--r', `${((Math.sin(i * 2.3) * 4)).toFixed(2)}deg`);
+
+    g.innerHTML = `
+      <g class="dcf-glyph">
+        <text x="${curX}" y="0" font-size="160" font-weight="900" style="font-family: var(--dcf-display);" filter="url(#dcf-ink)">${char}</text>
+      </g>
+      <path class="dcf-dust" d="M${curX - 4} -6 l-12 -6 M${curX - 2} -14 l-10 -10 M${curX + w + 4} -6 l12 -6 M${curX + w + 2} -14 l10 -10"></path>
+    `;
+    lettersGroup.appendChild(g);
     curX += w + 2;
   }
 
+  // Crew characters definition
   const crew = [
-    { kind: 'yeti', name: 'Bruno', says: 'Zero ads! Ready to watch?', x: 185, y: 0, scale: 0.95 },
-    { kind: 'bird', name: 'Pip', says: '1080p DASH is super smooth!', x: 430, y: -115, scale: 1.1 },
-    { kind: 'mushroom', name: 'Morel', says: 'SponsorBlock skips intros!', x: 580, y: 0, scale: 0.9 },
-    { kind: 'kid', name: 'Juno', says: 'Background play works great!', x: 750, y: -115, scale: 1.1 },
-    { kind: 'ghost', name: 'Boo', says: 'No Google login needed!', x: 960, y: -115, scale: 1.05 },
-    { kind: 'cat', name: 'Patch', says: 'Purr... grab Prime YT.apk!', x: 1185, y: 0, scale: 0.95 }
+    { kind: 'yeti', letter: 0, name: 'Bruno', says: 'Hungry! Got snacks?', x: 70, y: 0, scale: 0.95 },
+    { kind: 'bird', letter: 2, name: 'Pip', says: 'Tweet us! Explore tools.', x: 310, y: -115, scale: 1.1 },
+    { kind: 'mushroom', letter: 4, name: 'Morel', says: 'Learning is super fun!', x: 570, y: 0, scale: 0.9 },
+    { kind: 'kid', letter: 6, name: 'Juno', says: 'Best view from up here!', x: 820, y: -115, scale: 1.1 },
+    { kind: 'ghost', letter: 8, name: 'Boo', says: 'Boo! Welcome to HarshGuruJi!', x: 1060, y: -90, scale: 1.05 },
+    { kind: 'cat', letter: 9, name: 'Patch', says: 'Purr... nice cursor you have!', x: 1220, y: 0, scale: 0.95 }
   ];
 
+  // Render Crew members
   crew.forEach((c, idx) => {
     const cg = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     cg.setAttribute('transform', `translate(${c.x} ${c.y}) scale(${c.scale})`);
@@ -313,12 +392,14 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     crewLayer.appendChild(cg);
 
+    // Click handler for crew member
     const hitArea = cg.querySelector('.dcf-hit');
     hitArea.addEventListener('click', () => {
       const hopper = cg.querySelector('.dcf-hopper');
       hopper.classList.add('is-hop');
       setTimeout(() => hopper.classList.remove('is-hop'), 650);
 
+      // Show speech bubble
       bubblesLayer.innerHTML = `
         <div class="dcf-bubble" style="left: ${((c.x + 24) / 1440 * 100).toFixed(2)}%; top: ${c.y < -50 ? '30%' : '52%'};">
           ${c.says}
@@ -329,6 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Floating Doodles Setup
   const doodleIcons = [
     `<svg viewBox="-16 -16 32 32" width="28" height="28"><path fill="#ff7a1a" d="M0 14 C-9 14 -12 6 -10 0 C-8 -5 -4 -6 -4 -12 C1 -9 3 -5 2 -1 C4 -3 5 -6 5 -8 C10 -3 11 4 8 9 C6 12 3 14 0 14 Z" /><path fill="#ffd23f" d="M0 11.5 C-4 11.5 -6 8 -5 5 C-4 2 -1 1 -1 -3 C2 -1 4 3 3 6 C4 5 5 4 5 3 C7 6 5 11.5 0 11.5 Z" /></svg>`,
     `<svg viewBox="-16 -16 32 32" width="26" height="26"><path fill="#ffd23f" d="M0 -13 L3.6 -4.4 L13 -4 L5.8 2.2 L8.2 12 L0 6.6 L-8.2 12 L-5.8 2.2 L-13 -4 L-3.6 -4.4 Z" /></svg>`,
@@ -338,7 +420,8 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const floaters = [];
-  for (let k = 0; k < 10; k++) {
+  const doodleCount = 10;
+  for (let k = 0; k < doodleCount; k++) {
     const div = document.createElement('div');
     div.className = 'dcf-doodle';
     div.innerHTML = `<span class="dcf-doodle-in">${doodleIcons[k % doodleIcons.length]}</span>`;
@@ -373,7 +456,8 @@ document.addEventListener('DOMContentLoaded', () => {
     floaters.push(f);
   }
 
-  const mouse = { x: -1000, y: -1000, inside: false };
+  // Animation Frame Loop for Eye Tracking & Doodles
+  let mouse = { x: -1000, y: -1000, inside: false };
   footer.addEventListener('pointermove', (e) => {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
@@ -398,6 +482,7 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(animate);
     if (!isFooterVisible) return;
 
+    // Move Doodles
     const w = world.clientWidth || 1200;
     const h = world.clientHeight || 350;
     for (const f of floaters) {
@@ -413,7 +498,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    // Pupils follow pointer
     if (mouse.inside && svg) {
+      const rect = svg.getBoundingClientRect();
       const pupils = svg.querySelectorAll('.pupil');
       pupils.forEach(p => {
         const prect = p.getBoundingClientRect();
