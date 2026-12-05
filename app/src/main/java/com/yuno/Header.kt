@@ -71,6 +71,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -258,22 +260,22 @@ fun LargePageBrandMark(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxSize(),
         ) {
-            Image(
-                painter = painterResource(R.drawable.brand_mark),
-                contentDescription = "Prime",
-                modifier = Modifier.size(34.dp),
-                contentScale = ContentScale.Fit,
-            )
-            Spacer(Modifier.width(10.dp))
             Text(
                 text = "Prime",
                 style = OwnDirectionText.merge(
                     TextStyle(
-                        fontFamily = SfProDisplay,
-                        fontWeight = FontWeight.W800,
-                        fontSize = 30.sp,
-                        letterSpacing = (-0.5).sp,
-                        color = ink,
+                        fontFamily = FontFamily.Serif,
+                        fontStyle = FontStyle.Italic,
+                        fontWeight = FontWeight.Black,
+                        fontSize = 33.sp,
+                        letterSpacing = 0.8.sp,
+                        brush = Brush.linearGradient(
+                            colors = listOf(
+                                ink,
+                                Color(0xFFFF3B5C),
+                                Color(0xFFFF9F1C),
+                            ),
+                        ),
                     ),
                 ),
             )
