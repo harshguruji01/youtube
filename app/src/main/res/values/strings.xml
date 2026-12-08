@@ -30,4 +30,5 @@
     <!-- %1$s is the language's own name ("Español"). -->
     <string name="language_phone_named">Phone\'s language (%1$s)</string>
     <string name="language_line">The app\'s own words. Videos, titles and comments stay as their creators wrote them.</string>
+    <string name="google_client_id" translatable="false">546060150405-fo5g2m2f13lejod8fp8odvm0jucqqvtb.apps.googleusercontent.com</string>
 </resources>
